@@ -25,6 +25,8 @@ copies are written next to the originals with a `_masked` suffix
 - Choose the mask character (`X`, `x`, `*`, `#`) and whether to reveal the last
   4 digits of numbers.
 - **GUI** (double-click friendly) and a scriptable **CLI**.
+- **Browser UI** ([`web/`](web/)) — a Vite + React app that masks text and
+  `.csv`/`.xlsx`/`.docx` files entirely client-side (nothing is uploaded).
 - Ships as a single Windows **`.exe`** built automatically by GitHub Actions.
 
 ## Install
@@ -66,6 +68,31 @@ document-masker --preset dte statement.docx
 # Add your own labels and a custom ID pattern:
 document-masker --labels "Customer ID,Passport Number" --regex "TICKET-\\d+" file.pdf
 ```
+
+### Web UI (browser, 100% offline)
+
+A Vite + React app in [`web/`](web/) with the same masking engine ported to
+TypeScript. It masks text and `.csv` / `.xlsx` / `.docx` files **entirely in your
+browser** — nothing is uploaded. (PDFs use the CLI for true redaction.)
+
+Run it locally:
+
+```bash
+cd web
+npm install
+npm run dev          # open http://localhost:5173
+```
+
+Or build a static bundle you can host anywhere (or open offline from disk):
+
+```bash
+cd web
+npm install
+npm run build        # output in web/dist/
+npm run preview      # serve the build locally to check it
+```
+
+Requires Node.js 18+. See [web/README.md](web/README.md) for details.
 
 ## Download the Windows app (no Python needed)
 
