@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# PyInstaller
+*.spec
+*.manifest
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Masked outputs (never commit real data)
+*_masked.*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ruff_cache/

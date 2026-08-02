@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-masker"
+version = "1.0.0"
+description = "Mask sensitive data (emails, phones, card numbers, SSNs, custom terms) in .docx, .pdf, .xlsx and .csv files — fully offline."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Shiv", email = "shiv@cuepilot.ai" }]
+keywords = ["masking", "redaction", "pii", "privacy", "docx", "pdf", "xlsx", "csv"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+    "PyMuPDF>=1.24",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "pyinstaller>=6"]
+
+[project.urls]
+Homepage = "https://github.com/pythonsst/document-masker"
+Issues = "https://github.com/pythonsst/document-masker/issues"
+
+[project.scripts]
+document-masker = "document_masker.cli:main"
+
+[project.gui-scripts]
+document-masker-gui = "document_masker.gui:launch_gui"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["SIM115"]
